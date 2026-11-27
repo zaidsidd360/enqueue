@@ -1,0 +1,14 @@
+{
+  "name": "enqueue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that keeps your YouTube queue across restarts.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/content.test.js && node test/popup.test.js && node test/backup.test.js && node test/bridge.test.js",
+    "zip": "rm -f enqueue.zip && zip -r enqueue.zip manifest.json src icons -x '*.DS_Store'"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

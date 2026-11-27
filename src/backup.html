@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Enqueue: Back up &amp; restore</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="backup.css">
+</head>
+<body>
+  <main>
+    <div class="brand"><img src="../icons/icon128.png" alt=""><span>Enqueue</span></div>
+    <h1>Back up &amp; restore</h1>
+    <p class="lede">Move your queues to another browser, or keep a copy. The backup is a file on your computer. Nothing is uploaded anywhere.</p>
+
+    <section class="card">
+      <div class="row">
+        <div class="grow">
+          <h2>Export</h2>
+          <p class="sub" id="export-summary">Loading…</p>
+        </div>
+        <button id="export" class="filled">Download backup</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Import</h2>
+      <p class="sub">Pick a backup from another browser. Queues you already have here are left alone.</p>
+
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <span class="drop-title">Drop a backup file here</span>
+        <span class="sub">or <span class="link">choose a file</span></span>
+      </label>
+
+      <div id="preview" class="preview" hidden>
+        <div class="file">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7zM14 3v4h4M9 13h6M9 17h4"/></svg>
+          <div class="grow">
+            <div id="preview-name" class="name"></div>
+            <div id="preview-meta" class="sub"></div>
+          </div>
+        </div>
+        <p id="preview-note" class="note"></p>
+        <div class="actions">
+          <button id="cancel" class="text">Cancel</button>
+          <button id="import" class="filled">Import</button>
+        </div>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <div id="snack" class="snack" role="status" aria-live="polite"></div>
+  <script src="shared.js"></script>
+  <script src="backup.js"></script>
+</body>
+</html>
